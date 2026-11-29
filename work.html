@@ -8,7 +8,12 @@
 </head>
 <body>
 
-    <div id="stars-bg"></div>
+    <div id="stars-bg">
+        <div class="sky-moon" id="sky-moon"></div>
+        <div class="shooting-star shooting-star-1"></div>
+        <div class="shooting-star shooting-star-2"></div>
+        <div class="shooting-star shooting-star-3"></div>
+    </div>
 
     <header class="navbar">
         <div class="container nav-content">
@@ -67,7 +72,7 @@
                         <div class="star-marker"></div>
                         <div class="node-card">
                             <span class="project-badge">BUT 2 Case Study - Team</span>
-                            <h3>Full-Stack Web Application (SAÉ 3.01)</h3>
+                            <h3>Apple Website (SAÉ 3.01)</h3>
                             <p class="project-date">October 2026 - Ongoing</p>
                             <div class="tech-tags">
                                 <span>Laravel</span>
@@ -99,7 +104,7 @@
                         <div class="star-marker"></div>
                         <div class="node-card">
                             <span class="project-badge">University Project</span>
-                            <h3>Video Game Development</h3>
+                            <h3>Crown Survivor</h3>
                             <p class="project-date">December 2025</p>
                             <div class="tech-tags">
                                 <span>C#</span>
@@ -130,8 +135,25 @@
     </main>
 
     <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Adrien Metral-Boffod - IUT Annecy (BUT Informatique)</p>
+        <div class="footer-lake">
+            <svg class="wave wave-1" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,45 Q150,15 300,45 T600,45 Q750,15 900,45 T1200,45 L1200,120 L0,120 Z"></path>
+            </svg>
+            <svg class="wave wave-2" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,55 Q150,25 300,55 T600,55 Q750,25 900,55 T1200,55 L1200,120 L0,120 Z"></path>
+            </svg>
+            <svg class="wave wave-3" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,65 Q150,40 300,65 T600,65 Q750,40 900,65 T1200,65 L1200,120 L0,120 Z"></path>
+            </svg>
+        </div>
+
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="CV_english.pdf">Download CV</a>
+                <a href="https://www.linkedin.com/in/adrien-metral-boffod-19bb21397/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://github.com/AdrienMetral" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Adrien Metral-Boffod - IUT Annecy (BUT Informatique)</p>
         </div>
     </footer>
 
@@ -159,7 +181,8 @@
                 <div id="modal-tech" class="tech-tags"></div>
             </div>
             <div id="modal-link-wrap" class="modal-section">
-                <a id="modal-link" href="#" target="_blank" rel="noopener" class="btn btn-secondary">View repository / live project</a>
+                <h4>Project Links</h4>
+                <div id="modal-links" class="modal-links"></div>
             </div>
         </div>
     </div>

@@ -3,12 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adrien Metral-Boffod - Contact</title>
+    <title>Adrien Metral - Contact</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div id="stars-bg"></div>
+    <div id="stars-bg">
+        <div class="sky-moon" id="sky-moon"></div>
+        <div class="shooting-star shooting-star-1"></div>
+        <div class="shooting-star shooting-star-2"></div>
+        <div class="shooting-star shooting-star-3"></div>
+    </div>
 
     <header class="navbar">
         <div class="container nav-content">
@@ -50,7 +55,7 @@
 
                     <div class="card">
                         <h3>Send a Message</h3>
-                        <form id="contact-form" class="contact-form">
+                        <form id="contact-form" class="contact-form" action="https://formspree.io/f/mgakjwvo" method="POST">
                             <div class="form-group">
                                 <label for="name">Name</label>
                                 <input type="text" id="name" name="name" required>
@@ -70,11 +75,48 @@
                 </div>
             </div>
         </section>
+
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">References</h2>
+                <div class="two-col">
+                    <div class="card">
+                        <h3>Stéphanie VIBRAC</h3>
+                        <p class="place">English Lecturer, International Coordinator</p>
+                        <p class="body-text">University of Savoie / IUT Annecy - Annecy-le-Vieux, France</p>
+                        <p class="body-text"><a href="mailto:stephanie.vibrac@univ-smb.fr">stephanie.vibrac@univ-smb.fr</a></p>
+                    </div>
+                    <div class="card">
+                        <h3>Luc DAMAS</h3>
+                        <p class="place">Programming Associate Professor</p>
+                        <p class="body-text">University of Savoie / IUT Annecy - Annecy-le-Vieux, France</p>
+                        <p class="body-text"><a href="mailto:luc.damas@univ-smb.fr">luc.damas@univ-smb.fr</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Adrien Metral-Boffod - IUT Annecy (BUT Informatique)</p>
+        <div class="footer-lake">
+            <svg class="wave wave-1" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,45 Q150,15 300,45 T600,45 Q750,15 900,45 T1200,45 L1200,120 L0,120 Z"></path>
+            </svg>
+            <svg class="wave wave-2" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,55 Q150,25 300,55 T600,55 Q750,25 900,55 T1200,55 L1200,120 L0,120 Z"></path>
+            </svg>
+            <svg class="wave wave-3" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,65 Q150,40 300,65 T600,65 Q750,40 900,65 T1200,65 L1200,120 L0,120 Z"></path>
+            </svg>
+        </div>
+
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a href="CV_english.pdf">Download CV</a>
+                <a href="https://www.linkedin.com/in/adrien-metral-boffod-19bb21397/" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://github.com/AdrienMetral" target="_blank" rel="noopener">GitHub</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Adrien Metral-Boffod - IUT Annecy (BUT Informatique)</p>
         </div>
     </footer>
 

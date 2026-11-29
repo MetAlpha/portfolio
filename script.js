@@ -21,6 +21,25 @@ if (starsBg) {
     }
 }
 
+const skyMoon = document.getElementById("sky-moon");
+
+if (skyMoon) {
+    function updateMoonPosition() {
+        const now = new Date();
+        const hour = now.getHours();
+
+        const leftPercent = 6 + (hour / 24) * 88;
+        const heightRatio = Math.sin((hour / 24) * Math.PI);
+        const topPercent = 78 - heightRatio * 64;
+
+        skyMoon.style.left = leftPercent + "%";
+        skyMoon.style.top = topPercent + "%";
+    }
+
+    updateMoonPosition();
+    setInterval(updateMoonPosition, 60000);
+}
+
 const menuBtn = document.getElementById("menu-btn");
 const navLinks = document.getElementById("nav-links");
 
@@ -33,47 +52,61 @@ if (menuBtn && navLinks) {
 const projectsData = {
     "laravel-sae": {
         type: "BUT 2 Case Study - University Team Project",
-        title: "Full-Stack Web Application (SAÉ 3.01)",
+        title: "Apple Website (SAÉ 3.01)",
         date: "October 2026 - Ongoing",
-        image: "images/projet-laravel.png",
-        context: "As part of my second year of BUT Informatique at IUT Annecy, our team was tasked with designing and building a complete dynamic web application following strict client specifications and legal constraints.",
+        image: "images/apple.png",
+        context: "As part of my second year of BUT Informatique at IUT Annecy, our team was tasked with designing and building an Apple-inspired full-stack web application following strict client specifications and legal constraints.",
         role: "I participated in UML modeling, designed and implemented the PostgreSQL relational database, developed features using Laravel, JavaScript, and HTML/CSS, and worked on implementing GDPR compliance.",
         org: "Team project organized with regular sprint reviews, shared Git repository, and task tracking following Agile principles.",
         tech: ["Laravel", "PHP", "JavaScript", "HTML/CSS", "PostgreSQL", "UML", "GDPR"],
-        link: "https://github.com/"
+        links: []
     },
     "wpf-redesign": {
         type: "University Team Project",
         title: "Desktop Application Redesign",
         date: "May - June 2026",
-        image: "images/projet-wpf.png",
+        image: "",
         context: "First-year university project focused on modernizing and redesigning an existing software application with a cleaner interface and a structured database backend.",
         role: "I designed the database schema and developed both the user interface and application features using C# and WPF.",
         org: "Collaborative student team project with milestone deadlines and technical specifications.",
         tech: ["C#", "WPF", "SQL", "PostgreSQL"],
-        link: "https://github.com/"
+        links: []
     },
-    "video-game": {
+"video-game": {
         type: "University Project",
-        title: "Video Game Development",
+        title: "Crown Survivor",
         date: "December 2025",
-        image: "images/projet-jeu.png",
-        context: "University project aimed at creating a complete playable video game from scratch while applying object-oriented programming concepts.",
+        image: "images/crownsurvivor.png",
+        context: "University project aimed at creating a complete playable survival video game from scratch while applying object-oriented programming concepts.",
         role: "I programmed core gameplay features and created custom textures and visual assets for the game.",
         org: "Structured around short development iterations and functional testing.",
         tech: ["C#", "WPF", "Game Design", "Textures"],
-        link: "https://github.com/"
+        links: [
+            {
+                label: "Watch Demo Video (YouTube)",
+                url: "https://www.youtube.com/watch?v=0Gd98bsI3Cw"
+            },
+            {
+                label: "View on GitHub",
+                url: "https://github.com/AzizHasnaouiUSMB/CrownSurvivor"
+            }
+        ]
     },
     "portfolio-site": {
         type: "University - Individual Project",
         title: "Personal Portfolio Website",
         date: "November 2026",
-        image: "images/projet-portfolio.png",
+        image: "",
         context: "Developed for the Professional English course (R3.12) at IUT Annecy to present my resume, skills, and IT projects online to recruiters without using any CMS or backend framework.",
         role: "I designed the night-sky Leo constellation layout, wrote all the content in professional English, and coded the multi-page structure, project filters, animated starfield, and detail modals.",
         org: "Individual project deployed on the IUT OVH server.",
         tech: ["HTML5", "CSS3", "JavaScript"],
-        link: ""
+        links: [
+            {
+                label: "My GitHub Profile",
+                url: "https://github.com/AdrienMetral"
+            }
+        ]
     }
 };
 
@@ -116,7 +149,7 @@ if (modal && openModalBtns.length > 0) {
     const modalOrg = document.getElementById("modal-org");
     const modalTech = document.getElementById("modal-tech");
     const modalLinkWrap = document.getElementById("modal-link-wrap");
-    const modalLink = document.getElementById("modal-link");
+    const modalLinks = document.getElementById("modal-links");
 
     for (let i = 0; i < openModalBtns.length; i++) {
         openModalBtns[i].addEventListener("click", function () {
@@ -130,8 +163,15 @@ if (modal && openModalBtns.length > 0) {
             modalType.textContent = data.type;
             modalTitle.textContent = data.title;
             modalDate.textContent = data.date;
-            modalImg.src = data.image;
-            modalImg.alt = data.title;
+
+            if (data.image && data.image !== "") {
+                modalImg.src = data.image;
+                modalImg.alt = data.title;
+                modalImg.style.display = "block";
+            } else {
+                modalImg.style.display = "none";
+            }
+
             modalContext.textContent = data.context;
             modalRole.textContent = data.role;
             modalOrg.textContent = data.org;
@@ -143,8 +183,17 @@ if (modal && openModalBtns.length > 0) {
                 modalTech.appendChild(tag);
             }
 
-            if (data.link && data.link !== "") {
-                modalLink.href = data.link;
+            modalLinks.innerHTML = "";
+            if (data.links && data.links.length > 0) {
+                for (let k = 0; k < data.links.length; k++) {
+                    const linkBtn = document.createElement("a");
+                    linkBtn.href = data.links[k].url;
+                    linkBtn.textContent = data.links[k].label;
+                    linkBtn.target = "_blank";
+                    linkBtn.rel = "noopener";
+                    linkBtn.className = "btn btn-secondary";
+                    modalLinks.appendChild(linkBtn);
+                }
                 modalLinkWrap.style.display = "block";
             } else {
                 modalLinkWrap.style.display = "none";
@@ -181,11 +230,27 @@ if (contactForm && formStatus) {
             return;
         }
 
-        const subject = encodeURIComponent("Portfolio Contact from " + name);
-        const body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\n" + message);
-        window.location.href = "mailto:adrien.metral-boffod@etu.univ-smb.fr?subject=" + subject + "&body=" + body;
+        formStatus.textContent = "Sending...";
 
-        formStatus.textContent = "Your email client has been opened to send your message.";
-        contactForm.reset();
+        const formData = new FormData(contactForm);
+
+        fetch(contactForm.action, {
+            method: "POST",
+            body: formData,
+            headers: {
+                "Accept": "application/json"
+            }
+        })
+        .then(function (response) {
+            if (response.ok) {
+                formStatus.textContent = "Thank you! Your message has been sent.";
+                contactForm.reset();
+            } else {
+                formStatus.textContent = "Error: your message could not be sent. Please try again.";
+            }
+        })
+        .catch(function () {
+            formStatus.textContent = "Network error. Please try again later.";
+        });
     });
 }
