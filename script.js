@@ -21,6 +21,65 @@ if (starsBg) {
     }
 }
 
+const cloudsBg = document.getElementById("clouds-bg");
+
+if (cloudsBg) {
+    for (let i = 0; i < 8; i++) {
+        const cloud = document.createElement("div");
+        cloud.className = "cloud";
+
+        const width = Math.random() * 90 + 95;
+        const height = width * 0.34;
+        const duration = Math.random() * 50 + 55;
+        const delay = -(Math.random() * duration);
+
+        cloud.style.width = width + "px";
+        cloud.style.height = height + "px";
+        cloud.style.top = (Math.random() * 52 + 8) + "%";
+        cloud.style.left = "0";
+        cloud.style.opacity = (Math.random() * 0.25 + 0.6).toFixed(2);
+        cloud.style.animationDuration = duration + "s";
+        cloud.style.animationDelay = delay + "s";
+
+        cloudsBg.appendChild(cloud);
+    }
+}
+
+const themeBtn = document.getElementById("theme-btn");
+
+function applyTheme(mode) {
+    if (mode === "day") {
+        document.body.classList.add("day-mode");
+        if (themeBtn) {
+            themeBtn.textContent = "Night";
+        }
+    } else {
+        document.body.classList.remove("day-mode");
+        if (themeBtn) {
+            themeBtn.textContent = "Day";
+        }
+    }
+}
+
+const savedTheme = localStorage.getItem("portfolio-theme");
+if (savedTheme === "day") {
+    applyTheme("day");
+} else {
+    applyTheme("night");
+}
+
+if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+        if (document.body.classList.contains("day-mode")) {
+            localStorage.setItem("portfolio-theme", "night");
+            applyTheme("night");
+        } else {
+            localStorage.setItem("portfolio-theme", "day");
+            applyTheme("day");
+        }
+    });
+}
+
 const skyMoon = document.getElementById("sky-moon");
 
 if (skyMoon) {
@@ -54,7 +113,7 @@ const projectsData = {
         type: "BUT 2 Case Study - University Team Project",
         title: "Apple Website (SAÉ 3.01)",
         date: "October 2026 - Ongoing",
-        image: "images/apple.png",
+        image: "images/apple.jpg",
         context: "As part of my second year of BUT Informatique at IUT Annecy, our team was tasked with designing and building an Apple-inspired full-stack web application following strict client specifications and legal constraints.",
         role: "I participated in UML modeling, designed and implemented the PostgreSQL relational database, developed features using Laravel, JavaScript, and HTML/CSS, and worked on implementing GDPR compliance.",
         org: "Team project organized with regular sprint reviews, shared Git repository, and task tracking following Agile principles.",
@@ -72,11 +131,11 @@ const projectsData = {
         tech: ["C#", "WPF", "SQL", "PostgreSQL"],
         links: []
     },
-"video-game": {
+    "video-game": {
         type: "University Project",
         title: "Crown Survivor",
         date: "December 2025",
-        image: "images/crownsurvivor.png",
+        image: "images/crownsurvivor.jpg",
         context: "University project aimed at creating a complete playable survival video game from scratch while applying object-oriented programming concepts.",
         role: "I programmed core gameplay features and created custom textures and visual assets for the game.",
         org: "Structured around short development iterations and functional testing.",
